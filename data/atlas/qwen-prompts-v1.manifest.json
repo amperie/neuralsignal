@@ -1,0 +1,23 @@
+{
+  "schema": "atlas-dataset-v1",
+  "seed": 42,
+  "rows": 2080,
+  "sha256": "a79eca9e761c36b23e90705998e0dc6ccfa2cc812f09c544a350941f9113bdfc",
+  "categories": {
+    "addition": 256,
+    "division": 256,
+    "multistep": 256,
+    "language": 256,
+    "random_control": 256,
+    "subtraction": 256,
+    "logic": 256,
+    "general_knowledge": 32,
+    "multiplication": 256
+  },
+  "splits": {
+    "train": 1634,
+    "validation": 226,
+    "test": 220
+  },
+  "limitations": "Templated diagnostic pilot; not GSM8K or a broad natural-language benchmark."
+}

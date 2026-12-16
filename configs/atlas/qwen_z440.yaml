@@ -1,0 +1,31 @@
+# Run with: python -m neuralsignal.atlas.collect --config configs/atlas/qwen_z440.yaml
+# Paths are resolved relative to this YAML, not the process working directory.
+dataset:
+  source: jsonl
+  path: ../../data/atlas/qwen-prompts-v1.jsonl
+  sha256: a79eca9e761c36b23e90705998e0dc6ccfa2cc812f09c544a350941f9113bdfc
+models:
+  - key: qwen05b
+    model_name: Qwen/Qwen2.5-0.5B
+    revision: main  # Resolved to an immutable commit once at launch and saved.
+    device: auto_small  # Second-largest visible GPU (12 GB on Z440).
+  - key: qwen3b
+    model_name: Qwen/Qwen2.5-3B
+    revision: main
+    device: auto_large  # Largest visible GPU (16 GB on Z440).
+zone_size: 512
+seed: 42
+max_prompt_tokens: 512
+max_new_tokens: 128
+shard_size_rows: 64
+timeout_seconds: 86400
+prompt_template: |-
+  Answer the question. You may reason briefly. End with "Final Answer: <answer>".
+  Question: {input}
+  Answer:
+mongo:
+  host: z440.lan
+  port: 27017
+  uri_env: NEURALSIGNAL_MONGO_URI
+  database: neuralsignal
+  collection: qwen_activation_atlas_v1
